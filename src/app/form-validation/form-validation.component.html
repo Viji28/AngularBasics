@@ -1,0 +1,21 @@
+<h2>Sign Up Page</h2>
+
+<form action="" (ngSubmit)="onSubmit()" [formGroup]="signUpForm">
+    User Name: - <input type="text" placeholder="Enter your name here..." formControlName="username">
+    <span *ngIf="username?.hasError('required')">Name is required</span>
+    <span *ngIf="username?.invalid && (username?.dirty || username?.touched)">Please Enter your name</span>
+    <br>
+    <br>
+    Password: - <input type="password" placeholder="Enter your password..." formControlName="passwrd">
+    <span *ngIf="passwrd?.hasError('required')">Password is required</span>
+    <span *ngIf="passwrd?.invalid && (passwrd?.dirty || passwrd?.touched)">Please Enter your password</span>
+    <br>
+    <br>
+    Confirm Password: - <input type="password" placeholder="Re-enter your password..." formControlName="confirmPasswrd">
+    <br>    
+    <br>
+    Email Id: - <input type="email" placeholder="Enter your email id..." formControlName="mail">
+    <br>    
+
+    <button type="submit">Sign Up</button>
+</form>

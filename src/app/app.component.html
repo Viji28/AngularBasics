@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+<!-- <app-home></app-home>
+<app-countrynames-detail></app-countrynames-detail>
+<app-countries-detail></app-countries-detail>
+<app-form></app-form> -->
+
+<h1 *ngIf="show">Hello Welcome!!</h1>
+
+<ul>
+  <li *ngFor="let x of books">
+    {{ x }}
+  </li>
+</ul>
+
+
+<ul>
+  <li *ngFor="let item of apiData">
+    ItemId: - {{item.id}}  <br>Name: -  `{{ item.name }}`
+    <br><br>
+  </li>
+</ul>
+
+
+<h3>Click the button below to get the country details...!</h3>
+<button (click)="getCountryDetails()">
+  Click Here!!
+</button>
+
+<div *ngIf="countryDetails">
+  <pre>{{ countryDetails | json}}</pre>
+</div>
+
+<router-outlet></router-outlet>

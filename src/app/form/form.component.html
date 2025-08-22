@@ -1,0 +1,44 @@
+<h3>Welcome to Login Page!</h3>
+
+<p>Basic Angular Form</p>
+ 
+<!--<form action="" [formGroup]= "profileform" (ngSubmit)= "onsubmit()"> formControlName="name" formControlName="pass"-->
+<form action="" (ngSubmit)="onsubmit()" [formGroup]="profileform">
+
+        User Name: -  <input type="text" placeholder="Enter your name here... "  formControlName="name" >
+        <span *ngIf="name?.hasError('required')">Name is required</span>
+        <span *ngIf="name?.invalid && (name?.dirty || name?.touched)">Please Enter your name</span>
+        
+<br>
+<br>
+  Password: -   <input type="password" placeholder="Enter your password..." formControlName="pass">
+  <span *ngIf="pass?.hasError('required')">Password is required</span>
+  <br>
+<br>
+
+Email Id: -   <input type="email" placeholder="Enter your email id..." formControlName="mail">
+  <span *ngIf="mail?.hasError('required')">Email is required</span>
+  <span *ngIf="mail?.hasError('mail')">Please enter a valid email address</span>
+  <br>
+
+  <button (click)="onsubmit()">Login</button>
+  <!-- <h3>{{name.value}}</h3>
+ -->
+
+  <!-- <button (click)="display()">Login</button>
+  <h3>{{name.value}}</h3>
+ -->
+
+</form>
+
+    <!-- User Name: -  <input type="text" placeholder="Enter your name here... "[formControl]="name" >
+<br>
+<br>
+  Password: -   <input type="password" placeholder="Enter your password..." [formControl]="pass">
+  <br>
+<br>
+  <button (click)="display()">Login</button>
+  <h3>{{name.value}}</h3> -->
+
+
+ 
